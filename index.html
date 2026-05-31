@@ -1,0 +1,96 @@
+TML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el amor de mi vida ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 24px;
+        }
+        .heart {
+            font-size: 50px;
+            color: #ff4d6d;
+            animation: pulse 1.5s infinite;
+            margin: 20px 0;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        #mensaje {
+            font-size: 18px;
+            color: #4a4a4a;
+            min-height: 80px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        button {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        button:hover {
+            background-color: #ff758f;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>¡Hola, mi amor! 💖</h1>
+        <div class="heart">❤️</div>
+        <p id="mensaje">Haz clic en el botón para ver cuánto te amo...</p>
+        <button onclick="cambiarMensaje()">Ver otro mensaje</button>
+    </div>
+
+    <script>
+        const mensajes = [
+            "Te amo muchísimo, eres lo mejor que me ha pasado en la vida. 🥰",
+            "Cada día a tu lado es un regalo. Gracias por existir. ❤️",
+            "Eres mi persona favorita en todo el universo. 🌌",
+            "Me encantas de una manera que ni yo mismo puedo explicar. 😍",
+            "Tu sonrisa es mi parte favorita del día. ✨",
+            "Te elegiría a ti una y mil veces más. 🌹"
+        ];
+
+        function cambiarMensaje() {
+            const textoMensaje = document.getElementById("mensaje");
+            let nuevoMensaje;
+            do {
+                nuevoMensaje = mensajes[Math.floor(Math.random() * mensajes.length)];
+            } while (nuevoMensaje === textoMensaje.innerText);
+            
+            textoMensaje.innerText = nuevoMensaje;
+        }
+    </script>
+
+</body>
+</html>
